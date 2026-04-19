@@ -2,12 +2,65 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>LiderPro</title>
+  <title>Lider Pro | Real Estate & Consulting</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lider Pro — Your trusted partner in real estate, evaluation and consulting services in Azerbaijan.">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              50:  '#e8edf5',
+              100: '#c5d0e6',
+              300: '#6b8cbf',
+              500: '#2D5FA6',
+              700: '#1B3A6B',
+              800: '#152e56',
+              900: '#0D1F3C',
+            },
+            gold: {
+              200: '#f0dfa0',
+              300: '#e8d07a',
+              500: '#C8A855',
+              600: '#b08e3a',
+              700: '#9e7a30',
+            }
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+            sans:  ['Inter', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'card': '0 4px 24px rgba(13,31,60,0.10)',
+            'card-hover': '0 8px 40px rgba(13,31,60,0.18)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- AOS – Animate On Scroll -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
 </head>
-<body>
+<body class="font-sans antialiased bg-white text-gray-800">
   <app-root></app-root>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      AOS.init({ duration: 750, easing: 'ease-out-cubic', once: true, offset: 80 });
+    });
+  </script>
 </body>
 </html>

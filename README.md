@@ -1,59 +1,91 @@
-# LiderPro
+# Lider Pro
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.0.
+A professional real estate services platform for Azerbaijan, built with Angular 21. The site presents Lider Pro's property sales, valuation, and strategic consulting offerings to investors and corporate clients.
 
-## Development server
+## Overview
 
-To start a local development server, run:
+Lider Pro has operated in Azerbaijan's real estate market since 2009. This web application serves as the company's digital presence, showcasing services, partners, and client testimonials — with content in Azerbaijani.
 
-```bash
-ng serve
-```
+**Key stats displayed:** 15+ years of experience, 500+ properties sold, 320+ clients served, 50+ partners.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Pages
 
-## Code scaffolding
+| Route | Description |
+|---|---|
+| `/` | Home — hero, stats, service cards, partners carousel |
+| `/about` | Company history and values |
+| `/missions` | Six core mission statements |
+| `/partners` | Partner organization showcase |
+| `/customers` | Client testimonials and case studies |
+| `/contact` | Contact form with validation |
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Tech Stack
 
-```bash
-ng generate component component-name
-```
+- **Angular 21** — standalone components, no NgModules
+- **TypeScript 5.9** — strict mode enabled
+- **SCSS** — component and global styles
+- **Tailwind CSS** — utility classes via CDN
+- **AOS** — scroll-triggered animations
+- **Vitest** — unit testing
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Getting Started
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+**Prerequisites:** Node.js 20+, npm 11+
 
 ```bash
-ng test
+# Install dependencies
+npm install
+
+# Start development server
+npm start
+# → http://localhost:4200
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+## Scripts
 
 ```bash
-ng e2e
+npm start         # Dev server with hot reload
+npm run build     # Production build → dist/
+npm run watch     # Build in watch mode (development config)
+npm test          # Run unit tests with Vitest
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Project Structure
 
-## Additional Resources
+```
+src/
+├── app/
+│   ├── components/
+│   │   └── header/          # Fixed nav with scroll detection + mobile menu
+│   ├── pages/
+│   │   ├── home/
+│   │   ├── about/
+│   │   ├── missions/
+│   │   ├── partners/
+│   │   ├── customers/
+│   │   └── contact/
+│   ├── app.ts               # Root component
+│   ├── app.routes.ts        # Route definitions
+│   └── app.config.ts        # Bootstrap config
+├── styles.scss              # Global styles
+└── index.html
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Design Tokens
+
+| Token | Value | Usage |
+|---|---|---|
+| Navy | `#0D1F3C` | Primary background, headings |
+| Gold | `#C8A855` | Accent, highlights, CTA |
+| Off-white | `#F8F9FA` | Section backgrounds |
+
+Fonts: **Playfair Display** (headings) + **Inter** (body) via Google Fonts.
+
+## Build Output
+
+```bash
+npm run build
+# Artifacts written to dist/lider-pro/browser/
+```
+
+Production build enables Angular's default optimization (tree-shaking, minification, differential loading).

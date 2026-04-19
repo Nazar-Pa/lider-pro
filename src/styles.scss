@@ -1,1 +1,386 @@
-/* You can add global styles to this file, and also import other style files */
+/* =========================================================
+   LIDER PRO – Global Stylesheet
+   ========================================================= */
+
+/* ---------- CSS Custom Properties ---------- */
+:root {
+  --navy-900: #0D1F3C;
+  --navy-700: #1B3A6B;
+  --navy-500: #2D5FA6;
+  --gold-500:  #C8A855;
+  --gold-300:  #e8d07a;
+  --off-white: #F8F9FA;
+  --transition: 0.3s ease;
+}
+
+/* ---------- Base ---------- */
+html { scroll-behavior: smooth; }
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  color: #1f2937;
+  overflow-x: hidden;
+}
+
+/* ---------- Typography ---------- */
+.font-serif { font-family: 'Playfair Display', Georgia, serif; }
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: var(--navy-700); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--navy-500); }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  transition: background var(--transition), box-shadow var(--transition);
+}
+
+.site-header.scrolled {
+  background: var(--navy-900) !important;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.35);
+}
+
+/* ---------- Navigation ---------- */
+.nav-link {
+  position: relative;
+  transition: color var(--transition);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--gold-500);
+  transition: width var(--transition);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+.nav-link.active {
+  color: var(--gold-500) !important;
+}
+
+/* ---------- Hero Section ---------- */
+.hero-section {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.05);
+  transition: transform 8s ease-out;
+}
+
+.hero-section:hover .hero-bg {
+  transform: scale(1);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(13,31,60,0.88) 0%,
+    rgba(27,58,107,0.72) 50%,
+    rgba(13,31,60,0.85) 100%
+  );
+}
+
+/* ---------- Section Headers ---------- */
+.section-label {
+  display: inline-block;
+  color: var(--gold-500);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--navy-900);
+}
+
+.section-divider {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold-500), var(--gold-300));
+  border-radius: 2px;
+  margin: 1rem auto;
+}
+
+/* ---------- Cards ---------- */
+.card-hover {
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 40px rgba(13,31,60,0.18);
+}
+
+/* ---------- Partners Carousel ---------- */
+.carousel-wrapper {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  padding: 1.5rem 0;
+}
+
+/* fade edges */
+.carousel-wrapper::before,
+.carousel-wrapper::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 120px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.carousel-wrapper::before {
+  left: 0;
+  background: linear-gradient(to right, #fff 0%, transparent 100%);
+}
+
+.carousel-wrapper::after {
+  right: 0;
+  background: linear-gradient(to left, #fff 0%, transparent 100%);
+}
+
+@keyframes scroll-left {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.carousel-track {
+  display: flex;
+  width: max-content;
+  animation: scroll-left 35s linear infinite;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.carousel-track:hover {
+  animation-play-state: paused;
+}
+
+.partner-card {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 200px;
+  height: 110px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fff;
+  padding: 1rem 1.25rem;
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+
+.partner-card:hover {
+  border-color: var(--gold-500);
+  box-shadow: 0 4px 20px rgba(200,168,85,0.2);
+  transform: translateY(-3px);
+}
+
+/* ---------- Testimonial Cards ---------- */
+.testimonial-card {
+  border-left: 4px solid var(--gold-500);
+  background: #fff;
+  border-radius: 0 12px 12px 0;
+  padding: 2rem;
+  box-shadow: 0 4px 24px rgba(13,31,60,0.08);
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.testimonial-card:hover {
+  box-shadow: 0 8px 40px rgba(13,31,60,0.16);
+  transform: translateY(-4px);
+}
+
+/* ---------- Mission Cards ---------- */
+.mission-card {
+  border-radius: 16px;
+  padding: 2rem;
+  background: #fff;
+  border: 1px solid #f0f0f0;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.mission-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 0;
+  background: linear-gradient(to bottom, var(--gold-500), var(--navy-500));
+  transition: height 0.4s ease;
+}
+
+.mission-card:hover::before { height: 100%; }
+
+.mission-card:hover {
+  box-shadow: 0 12px 40px rgba(13,31,60,0.15);
+  transform: translateY(-6px);
+  border-color: transparent;
+}
+
+/* ---------- Icon Circles ---------- */
+.icon-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(200,168,85,0.15), rgba(45,95,166,0.1));
+  font-size: 1.75rem;
+  margin-bottom: 1.25rem;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.mission-card:hover .icon-circle {
+  background: linear-gradient(135deg, rgba(200,168,85,0.3), rgba(45,95,166,0.2));
+  transform: scale(1.1) rotate(5deg);
+}
+
+/* ---------- Buttons ---------- */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  background: var(--gold-500);
+  color: var(--navy-900);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 8px;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: var(--gold-300);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(200,168,85,0.4);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  background: transparent;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 8px;
+  border: 2px solid rgba(255,255,255,0.55);
+  transition: all var(--transition);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-outline:hover {
+  background: rgba(255,255,255,0.12);
+  border-color: #fff;
+  transform: translateY(-2px);
+}
+
+/* ---------- Form Inputs ---------- */
+.form-input {
+  width: 100%;
+  padding: 0.875rem 1.125rem;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  outline: none;
+  background: #fff;
+}
+
+.form-input:focus {
+  border-color: var(--navy-500);
+  box-shadow: 0 0 0 3px rgba(45,95,166,0.12);
+}
+
+/* ---------- Gold underline for dark sections ---------- */
+.section-divider-light {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold-500), var(--gold-300));
+  border-radius: 2px;
+  margin: 1rem 0;
+}
+
+/* ---------- Page Hero Banner ---------- */
+.page-hero {
+  min-height: 42vh;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 3.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 30%;
+}
+
+.page-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(13,31,60,0.9) 0%, rgba(13,31,60,0.55) 100%);
+}
+
+/* ---------- Stats Strip ---------- */
+.stats-strip {
+  background: var(--navy-900);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .carousel-wrapper::before,
+  .carousel-wrapper::after { width: 40px; }
+  .partner-card { width: 160px; height: 90px; }
+}

@@ -1,0 +1,178 @@
+<!-- ===== HERO ===== -->
+<section class="hero-section">
+  <div class="hero-bg" style="background-image: url('assets/baku1.jpeg')"></div>
+  <div class="hero-overlay"></div>
+
+  <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+    <p class="section-label text-gold-300 mb-4" data-aos="fade-down" data-aos-delay="100">
+      Azerbaijan's Premier Real Estate Firm
+    </p>
+    <h1 class="font-serif text-white text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight mb-6" data-aos="fade-up"
+      data-aos-delay="200">
+      Where Property<br>Meets <span class="text-gold-500">Excellence</span>
+    </h1>
+    <p class="text-white/75 text-lg sm:text-xl max-w-2xl mx-auto mb-10 leading-relaxed" data-aos="fade-up"
+      data-aos-delay="350">
+      Lider Pro, 15 illik bazar etimadına əsaslanaraq, peşəkar daşınmaz əmlak satışları, sertifikatlı əmlak
+      qiymətləndirməsi və strateji konsaltinq xidmətləri təqdim edir.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center" data-aos="fade-up" data-aos-delay="500">
+      <a routerLink="/contact" class="btn-primary text-base px-8 py-4">
+        Pulsuz Məsləhət Alın
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
+      </a>
+      <a routerLink="/about" class="btn-outline text-base px-8 py-4">
+        Haqqımızda Məlumat Əldə Edin
+      </a>
+    </div>
+  </div>
+
+  <!-- Scroll cue -->
+  <div
+    class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/40 animate-bounce">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+    </svg>
+  </div>
+</section>
+
+<!-- ===== STATS STRIP ===== -->
+<section class="stats-strip py-10">
+  <div class="max-w-5xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+    @for (stat of stats; track stat.label) {
+    <div data-aos="zoom-in" [attr.data-aos-delay]="100 * $index">
+      <div class="font-serif text-gold-500 text-4xl font-bold">{{ stat.value }}</div>
+      <div class="text-white/60 text-sm mt-1 tracking-wide uppercase">{{ stat.label }}</div>
+    </div>
+    }
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="py-24 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <span class="section-label">What We Do</span>
+      <h2 class="section-title text-4xl sm:text-5xl mt-2">Əsas Xidmətlərimiz</h2>
+      <div class="section-divider mx-auto mt-4"></div>
+      <p class="text-gray-500 mt-6 max-w-xl mx-auto leading-relaxed">
+        İdeal əmlakınızı tapmaqdan tutmuş onun əsl dəyərini qiymətləndirməyə qədər — daşınmaz əmlakın hər bir aspektini
+        əhatə edirik.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      @for (service of services; track service.title) {
+      <div class="mission-card card-hover text-center" data-aos="fade-up" [attr.data-aos-delay]="150 * $index">
+        <div class="icon-circle mx-auto">{{ service.icon }}</div>
+        <h3 class="font-serif text-navy-700 text-xl font-semibold mb-3">{{ service.title }}</h3>
+        <p class="text-gray-500 leading-relaxed text-sm">{{ service.desc }}</p>
+      </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ===== PARTNERS CAROUSEL ===== -->
+<section class="py-20 bg-white overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12" data-aos="fade-up">
+      <span class="section-label">Our Network</span>
+      <h2 class="section-title text-3xl sm:text-4xl mt-2">Sənaye liderləri tərəfindən güvənilən</h2>
+      <div class="section-divider mx-auto mt-4"></div>
+    </div>
+  </div>
+
+  <div class="carousel-wrapper mb-3" data-aos="fade-up" data-aos-delay="100">
+    <div class="carousel-track">
+      @for (p of partners; track p.id) {
+      <div class="partner-card">
+        <div
+          class="w-11 h-11 rounded-full flex items-center justify-center text-white font-bold text-sm mb-2 flex-shrink-0"
+          [style.background]="p.color">{{ p.initials }}</div>
+        <div class="font-semibold text-navy-700 text-sm text-center leading-tight">{{ p.name }}</div>
+        <div class="text-gray-400 text-xs mt-0.5">{{ p.category }}</div>
+      </div>
+      }
+      @for (p of partners; track 'dup-' + p.id) {
+      <div class="partner-card">
+        <div
+          class="w-11 h-11 rounded-full flex items-center justify-center text-white font-bold text-sm mb-2 flex-shrink-0"
+          [style.background]="p.color">{{ p.initials }}</div>
+        <div class="font-semibold text-navy-700 text-sm text-center leading-tight">{{ p.name }}</div>
+        <div class="text-gray-400 text-xs mt-0.5">{{ p.category }}</div>
+      </div>
+      }
+    </div>
+  </div>
+
+  <div class="text-center mt-8" data-aos="fade-up" data-aos-delay="200">
+    <a routerLink="/partners"
+      class="inline-flex items-center gap-2 text-navy-700 font-semibold text-sm hover:text-gold-600 transition-colors duration-200">
+      Bütün Tərəfdaşlara Baxın
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+      </svg>
+    </a>
+  </div>
+</section>
+
+<!-- ===== WHY CHOOSE US ===== -->
+<section class="py-24 bg-navy-900 relative overflow-hidden">
+  <div class="absolute inset-0 opacity-10"
+    style="background-image: url('assets/baku2.jpg'); background-size: cover; background-position: center;"></div>
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-16 items-center">
+    <div data-aos="fade-right">
+      <span class="section-label">Why Lider Pro</span>
+      <h2 class="font-serif text-white text-4xl sm:text-5xl font-bold mt-2 mb-6 leading-tight">
+        Trusted by Hundreds,<br>Proven in the Field
+      </h2>
+      <div class="section-divider-light mb-8"></div>
+      <p class="text-white/70 leading-relaxed mb-8">
+        We combine local market expertise with international valuation standards to deliver outcomes that genuinely
+        serve your interests — whether you're buying, selling, evaluating, or consulting.
+      </p>
+      <a routerLink="/missions" class="btn-primary">
+        Bizim Missiyamız
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-2 gap-5" data-aos="fade-left" data-aos-delay="200">
+      @for (item of [
+      {n:'15+', l:'Years in Market'},
+      {n:'IVSC', l:'Certified Valuations'},
+      {n:'100%', l:'Client Confidentiality'},
+      {n:'24/7', l:'Expert Support'}
+      ]; track item.n) {
+      <div class="bg-white/8 border border-white/15 rounded-2xl p-6 text-center backdrop-blur-sm">
+        <div class="font-serif text-gold-500 text-3xl font-bold">{{ item.n }}</div>
+        <div class="text-white/65 text-sm mt-1">{{ item.l }}</div>
+      </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA BANNER ===== -->
+<section class="py-20 bg-gold-500">
+  <div class="max-w-3xl mx-auto px-4 text-center" data-aos="zoom-in">
+    <h2 class="font-serif text-navy-900 text-3xl sm:text-4xl font-bold mb-4">
+      Ready to Find Your Ideal Property?
+    </h2>
+    <p class="text-navy-800 mb-8 text-lg">
+      Speak with our consultants today — no obligation, just clear expert advice.
+    </p>
+    <a routerLink="/contact"
+      class="inline-flex items-center gap-2 bg-navy-900 text-white font-semibold px-8 py-4 rounded-lg hover:bg-navy-700 transition-colors duration-300">
+      Bizimlə Əlaqə
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+      </svg>
+    </a>
+  </div>
+</section>
