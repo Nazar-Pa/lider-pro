@@ -33,15 +33,15 @@ export class Home {
   ];
 
   partners = [
-    { id: 1, name: 'MIDA', category: 'Investment', initials: 'MD', color: '#1B3A6B' },
-    { id: 2, name: 'Kapital Bank', category: 'Finance', initials: 'KB', color: '#0a5c36' },
-    { id: 3, name: 'ABB Bank', category: 'Finance', initials: 'AB', color: '#c8272d' },
-    { id: 4, name: 'VTB Bank', category: 'Finance', initials: 'VT', color: '#003087' },
-    { id: 5, name: 'ZiraatBank', category: 'Finance', initials: 'ZB', color: '#1a1a1a' },
-    { id: 6, name: 'Baku Respublika', category: 'Construction', initials: 'BR', color: '#7b3f00' },
-    { id: 7, name: 'Unibank', category: 'Interior', initials: 'UB', color: '#2d6a4f' },
-    { id: 8, name: 'BankBTB', category: 'Energy', initials: 'BB', color: '#4a235a' },
-    { id: 9, name: 'AFBBank', category: 'Real Estate', initials: 'AB', color: '#b5451b' },
-    { id: 10, name: 'yelobank', category: 'Energy', initials: 'YB', color: '#0077b6' },
+    { id: 1, name: 'MIDA', category: 'Investment', logo: 'assets/mida.png' },
+    { id: 2, name: 'Kapital Bank', category: 'Finance', logo: 'assets/kapitalbank.png' },
+    { id: 3, name: 'ABB Bank', category: 'Finance', logo: 'assets/ABB_Logo.png' },
+    { id: 4, name: 'VTB Bank', category: 'Finance', logo: 'assets/VTB.png' },
+    { id: 5, name: 'ZiraatBank', category: 'Finance', logo: 'assets/ziraat2.png' },
+    { id: 6, name: 'Bank Respublika', category: 'Finance', logo: 'assets/bankrespublika.jpg' },
+    { id: 7, name: 'Unibank', category: 'Interior', logo: 'assets/unibank.png' },
+    { id: 8, name: 'BankBTB', category: 'Energy', logo: 'assets/bankbtb.png' },
+    { id: 9, name: 'AFBBank', category: 'Real Estate', logo: 'assets/afbbank.jpg' },
+    { id: 10, name: 'Yelo Bank', category: 'Finance', logo: 'assets/yelobank.jpg' },
   ];
 }
